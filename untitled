@@ -1,0 +1,34 @@
+
+
+  @Post('shopify/fulfillment-order/pre-sales-fulfillment')
+  async retryPresalesFulfillment(@Body() retryInput: RetryFulfillmentOrdersDto): Promise<void> {
+    try {
+      const fulfillmentOrderIds = retryInput.fulfillmentOrderIds;
+      // Validate input
+      if (!fulfillmentOrderIds || fulfillmentOrderIds.length === 0) {
+        throw new BadRequestException('At least one fulfillment order ID is required');
+      }
+      this.logger.log(
+        `Processing retry request for ${fulfillmentOrderIds.length} fulfillment orders: ${fulfillmentOrderIds.join(', ')}`,
+      );
+      await this.fulfillmentsService.retryPresalesFulfillment({
+        fulfillmentOrderIds,
+      });
+    } catch (error) {
+      this.logger.error(`Error processing retry fulfillment request: ${error.message}`, error.stack);
+      // Re-throw other known HTTP exception
+      if (error instanceof BadRequestException || error.status) {
+        throw error;
+      }
+      // For unknown errors, throw a generic bad request
+      throw new BadRequestException('Failed to process fulfillment order retry request');
+    }
+  }
+
+  public async retryPresalesFulfillment(retryInput: RetryFulfillmentOrdersDto): Promise<void> {
+    this.logger.log(`Starting presales fulfillment retry batch processing`, {
+      fulfillmentOrderIds: retryInput.fulfillmentOrderIds,
+      timestamp: new Date().toISOString(),
+    });
+    await this.shopifyOutboundService.retryPresalesFulfillment(retryInput.fulfillmentOrderIds);
+  }

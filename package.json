@@ -1,0 +1,20 @@
+{
+  "name": "docker-redis-multi-instance",
+  "version": "1.0.0",
+  "description": "Configurable multi-instance Redis setup with Docker Compose",
+  "main": "scripts/generate-compose.js",
+  "scripts": {
+    "bootstrap": "./bootstrap.sh",
+    "test": "node scripts/test-redis.js",
+    "flush": "node scripts/flush.js",
+    "start": "npm run bootstrap",
+    "stop": "docker-compose down",
+    "restart": "npm run stop && npm run start"
+  },
+  "keywords": ["redis", "docker", "multi-instance", "configuration"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

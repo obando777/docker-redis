@@ -1,0 +1,13 @@
+{
+  "redis": {
+    "instanceCount": 4,
+    "startingPort": 6379,
+    "image": "redis:7-alpine",
+    "network": "redis-network",
+    "dataPath": "./data",
+    "persistence": {
+      "enabled": true,
+      "appendOnly": true
+    }
+  }
+}
